@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{{ROBOTS}}
+<title>Basile à l’Assemblée</title>
+<meta name="description" content="Français des États-Unis et du Canada, dites-moi ce qui coince. Je réponds en vidéo.">
+<link rel="stylesheet" href="/style.css"></head><body data-turnstile="{{TURNSTILE}}">
+<main><div class="hero"><div class="left"><h1>Basile<br>à l’Assemblée</h1>
+<p class="lead">Français des États-Unis et du Canada, dites‑moi ce qui coince. Je réponds en vidéo.</p>
+<form id="join"><label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+<div class="two"><label>Code postal<input name="postcode" required autocomplete="postal-code" maxlength="12"></label><label>Pays<select name="country"><option>États-Unis</option><option>Canada</option><option>France</option><option>Autre pays</option></select></label></div>
+<label class="ok"><input type="checkbox" required><span>J’accepte de recevoir les nouvelles de la campagne de Basile Verhulst. Je peux me désinscrire à tout moment.</span></label>
+<p class="error" role="alert"></p><button class="btn">Je suis la campagne</button></form></div>
+<div class="photo" aria-hidden="true"></div></div>
+<section><h2>Vos questions, mes réponses</h2><p class="intro">Je réponds régulièrement en vidéo. Quand ce n’est pas du ressort d’un député, je vous dis qui décide.</p>
+{{CARDS}}
+<div id="open" hidden><h3 class="wait-title">À vous de choisir la prochaine</h3><p class="intro" style="margin:0">Votez pour ou contre. Un e-mail, un vote par question.</p><p class="error" role="alert"></p><ul class="list"></ul></div></section>
+<section class="add"><div><h2>Ajoutez la vôtre</h2><p class="intro" style="margin-bottom:0">Chaque question est relue avant publication. Un prénom ou un pseudo suffit.</p></div>
+<form id="ask"><label>Ce qui coince<textarea name="text" rows="3" required minlength="10" maxlength="280"></textarea></label><div class="two"><label>Prénom ou pseudo<input name="name" required minlength="2" maxlength="40"></label><label>Ville<input name="city" required minlength="2" maxlength="60"></label></div><p class="error" role="alert"></p><button class="btn">Envoyer ma question</button></form></section>
+{{PROGRAMME}}
+<section id="articles" hidden><h2>Pour aller plus loin</h2><p class="intro">Mes articles sur l’industrie et le numérique en Europe, en anglais.</p><ul class="arts"></ul></section></main>
+<footer><strong>Basile Verhulst</strong>{{VOLT}}{{SOCIAL}}<a href="/mentions-legales">Mentions légales</a><a href="/donnees">Vos données</a><a href="https://github.com/Skyba/votebasile">Code source du vote</a></footer>
+<dialog id="mail" aria-labelledby="mt"><form class="box"><h3 id="mt">Confirmez votre e-mail</h3>
+<div class="step1"><p>Nous vous envoyons un code. Votre e-mail reste privé et ne sert qu’à compter un vote par personne.</p><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label class="ok"><input name="news" type="checkbox"><span>J’accepte de recevoir les nouvelles de la campagne de Basile Verhulst. Je peux me désinscrire à tout moment. (Facultatif)</span></label></div>
+<div class="step2" hidden><p>Entrez le code reçu par e-mail. Il est valable 10 minutes.</p><label>Code à 6 chiffres<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label></div>
+<div id="robot"></div><p class="error" role="alert"></p><button class="btn">Recevoir mon code</button><button type="button" class="plain">Annuler</button></form></dialog>
+<dialog id="player"><iframe title="Question et réponse en vidéo" allow="autoplay; fullscreen; picture-in-picture"></iframe><button class="close">Fermer</button></dialog>
+<script src="/app.js" type="module"></script></body></html>

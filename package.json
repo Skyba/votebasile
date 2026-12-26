@@ -1,0 +1,12 @@
+{
+  "name": "votebasile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler d1 migrations apply votebasile --local </dev/null && wrangler dev",
+    "test": "node --test",
+    "deploy": "npm run build && op run --env-file=.env.op -- wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.141.0" }
+}

@@ -3,7 +3,7 @@
   "compatibility_date": "2026-09-01",
   "main": "src/worker.js",
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/moderation"] },
-  // Added when the domain is on Cloudflare: "routes": [{ "pattern": "votebasile.fr", "custom_domain": true }],
+  "routes": [{ "pattern": "votebasile.fr", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
   "vars": { "MAIL_FROM": "bonjour@votebasile.fr" },

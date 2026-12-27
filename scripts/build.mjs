@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const site = JSON.parse(read('content/site.json')), answers = JSON.parse(read('content/answers.json'));
+const site = JSON.parse(read('content/site.json')), answers = JSON.parse(read('content/answers.json')), articles = JSON.parse(read('content/articles.json'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 for (const a of answers) {
@@ -16,11 +16,15 @@ const cards = answers.map((a) => `<button class="card" data-video="${esc(video(a
 const programme = read('content/programme.md').replace(/<!--[\s\S]*?-->/g, '').trim().split(/^## /m).filter(Boolean)
   .map((part) => { const [title, ...text] = part.trim().split('\n'); return `<article><h3>${esc(title)}</h3><p>${esc(text.join(' ').trim())}</p></article>`; }).join('\n');
 
+const month = (d) => new Date(d).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const arts = articles.map((a) => `<li><a lang="en" href="${esc(a.url)}">${esc(a.title)}</a><span>${month(a.date)}</span></li>`).join('');
+
 const social = Object.entries(site.social).filter(([, url]) => url).map(([name, url]) => `<a href="${esc(url)}">${esc(name)}</a>`).join('');
 const slots = {
   ROBOTS: site.launched ? '' : '<meta name="robots" content="noindex">',
   CARDS: cards && `<div class="cards">${cards}</div>`,
   PROGRAMME: programme && `<section><h2>Ce que je défends</h2><div class="programme">${programme}</div></section>`,
+  ARTICLES: arts && `<section><h2>Pour aller plus loin</h2><p class="intro">Mes articles sur l’industrie et le numérique en Europe, en anglais.</p><ul class="arts">${arts}</ul></section>`,
   VOLT: site.voltLine && `<span>${esc(site.voltLine)}</span>`,
   SOCIAL: social, TURNSTILE: esc(site.turnstileSiteKey),
 };

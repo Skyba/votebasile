@@ -99,13 +99,3 @@ const player = $('#player');
 document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => { $('iframe', player).src = `${c.dataset.video}/iframe?autoplay=true`; player.ariaLabel = c.dataset.question; player.showModal(); }));
 $('.close', player).onclick = () => player.close();
 player.onclose = () => $('iframe', player).removeAttribute('src');
-
-api('GET', 'articles').then((list) => {
-  if (!list.length) return;
-  $('#articles .arts').replaceChildren(...list.map((a) => {
-    const li = document.createElement('li'), link = document.createElement('a'), date = document.createElement('span');
-    link.href = a.url; link.lang = 'en'; link.textContent = a.title;
-    date.textContent = new Date(a.date).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-    li.append(link, date); return li;
-  })); $('#articles').hidden = false;
-}).catch(() => {});

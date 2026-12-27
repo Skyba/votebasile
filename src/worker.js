@@ -1,6 +1,5 @@
 import { Refused, ask, forget, listOpen, openSession, prune, sendCode, vote, voterFor } from './voting.js';
 import { moderation } from './moderation.js';
-import { articles } from './articles.js';
 
 const COOKIE = '__Host-session';
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -19,12 +18,16 @@ async function human(env, token, ip) {
 async function handle(req, env, now) {
   const url = new URL(req.url), route = `${req.method} ${url.pathname}`;
   const ip = req.headers.get('CF-Connecting-IP') ?? 'local';
+  if (url.hostname.startsWith('www.') || (url.protocol === 'http:' && url.hostname !== 'localhost')) {
+    url.hostname = url.hostname.replace(/^www\./, '');
+    url.protocol = 'https:';
+    return Response.redirect(url, 301);
+  }
   if (!url.pathname.startsWith('/api/') && url.pathname !== '/moderation') return env.ASSETS.fetch(req);
   if (!env.SECRET) throw new Refused(503, 'Le vote n’est pas encore ouvert.');
   // Other sites cannot make a visitor's browser write here.
   if (req.method !== 'GET' && req.headers.get('Origin') !== url.origin) throw new Refused(403, 'Origine refusée.');
   if (url.pathname === '/moderation') return moderation(req, env, ip, now);
-  if (route === 'GET /api/articles') return articles();
 
   const voterId = await voterFor(env, sessionToken(req), now);
   if (route === 'GET /api/questions') return json({ signedIn: voterId !== null, questions: await listOpen(env, voterId, now) });

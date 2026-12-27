@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { setup } from './helpers.js';
 import { identity } from '../src/voting.js';
 import { rank } from '../src/rank.js';
-import { parseFeed } from '../src/articles.js';
+import { parseFeed } from '../scripts/articles.mjs';
 import worker from '../src/worker.js';
 
 test('a vote needs a confirmed email', async () => {
@@ -127,8 +127,11 @@ test('the article feed is read safely', () => {
   assert.deepEqual(parseFeed(item('Titre', 'https://x.test/p') + item('Mauvais', 'javascript:alert(1)')), [{ title: 'Titre', url: 'https://x.test/p', date: '2026-11-29' }]);
 });
 
-test('a failed article feed is not cached', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 503 }));
-  const res = await setup().call('GET', '/api/articles');
-  assert.deepEqual([res.data, res.headers.get('Cache-Control')], [[], 'no-store']);
+test('www and http lead to the one secure address', async () => {
+  const { env } = setup();
+  for (const from of ['http://votebasile.fr/donnees?a=1', 'https://www.votebasile.fr/donnees?a=1', 'http://www.votebasile.fr/donnees?a=1']) {
+    const res = await worker.fetch(new Request(from), env);
+    assert.deepEqual([res.status, res.headers.get('Location')], [301, 'https://votebasile.fr/donnees?a=1']);
+  }
+  assert.equal((await worker.fetch(new Request('http://localhost:8791/'), env)).status, 200);
 });

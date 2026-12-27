@@ -9,6 +9,6 @@
   "vars": { "MAIL_FROM": "bonjour@votebasile.fr" },
   "send_email": [{ "name": "EMAIL" }],
   "triggers": { "crons": ["17 4 * * *"] },
-  // database_id is replaced after `wrangler d1 create votebasile`.
-  "d1_databases": [{ "binding": "DB", "database_name": "votebasile", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }]
+  // Restricted to the EU when it was created; that cannot be changed later.
+  "d1_databases": [{ "binding": "DB", "database_name": "votebasile", "database_id": "75f2bf4a-6db5-47b5-83a1-be3eb056765c", "migrations_dir": "migrations" }]
 }

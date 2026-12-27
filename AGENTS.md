@@ -6,13 +6,15 @@ Public repo: anything committed here is readable by journalists and opponents, h
 - **Never commit** drafts, strategy, voter data, emails or unapproved questions. Drafts live outside this repo. `drafts/` is ignored as a safety net.
 - French on the site, English in code and README. Never invent questions, names or vote counts on the live site.
 - `npm test` must pass before any change to `src/` is pushed.
-- Secrets, set with `wrangler secret put`: `SECRET` (changing it disconnects everyone and lets people vote again), `TURNSTILE_SECRET`, `MODERATOR_PASSWORD`. Without the first two the API answers 503 on purpose.
+- Secrets: `SECRET` (changing it disconnects everyone and lets people vote again), `TURNSTILE_SECRET`, `MODERATOR_PASSWORD`. They live in 1Password and are sent with `scripts/set-secrets.mjs`; the reference files `.env.op` and `secrets.env.op` are not committed. Without the first two the API answers 503 on purpose.
 - `launched: false` in `site.json` keeps search engines out.
 
 ## Before the first deploy
 
-1. votebasile.fr bought and its DNS on Cloudflare; uncomment `routes`.
-2. `wrangler d1 create votebasile`, put the id in `wrangler.jsonc`, apply migrations with `--remote`.
-3. Turnstile site key in `site.json`; secrets set; Email Service enabled for the domain.
+Done: the D1 database exists, restricted to the EU, with its schema.
+
+1. votebasile.fr bought and its DNS on Cloudflare; the deploy token given access to that zone; uncomment `routes`.
+2. Email Service enabled for the domain; Turnstile widget created, its site key in `content/site.json`.
+3. `npm run deploy`, then `scripts/set-secrets.mjs`. Until the secrets are set the API stays closed.
 4. `public/mentions-legales.html` and `public/donnees.html` completed and reviewed.
-5. Decision on the `launched` switch.
+5. Real emails, Turnstile and one Stream video tested on the live hostname, then `launched: true`.
